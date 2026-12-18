@@ -7,8 +7,8 @@ import os
 st.title('Lemonade Analysis')
 
 # load data
-data_url = 'https://github.com/asmalizaa/pythongeek/blob/master/data/Lemonade.xlsx'
-data = pd.read_excel(data_url)
+data_url = 'https://raw.githubusercontent.com/asmalizaa/pythongeek/master/data/Lemonade.csv'
+data = pd.read_csv(data_url)
 
 # drop unnamed columns
 data = data.loc[:, ~data.columns.str.contains('^Unnamed')]
