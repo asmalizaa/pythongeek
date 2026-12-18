@@ -7,7 +7,7 @@ import os
 st.title('Lemonade Analysis')
 
 # load data
-data_url = os.path.join('..', 'data', 'Lemonade.xlsx')
+data_url = 'https://github.com/asmalizaa/pythongeek/blob/master/data/Lemonade.xlsx'
 data = pd.read_excel(data_url)
 
 # drop unnamed columns
