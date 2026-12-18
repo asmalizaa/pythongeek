@@ -28,19 +28,6 @@ month_names = {1: 'January', 2: 'February', 3: 'March', 4: 'April', 5: 'May', 6:
 
 st.subheader('Raw data')
 st.write(data)
-
-# add check box to allow filtering by month
-filter_by_month = st.checkbox('Filter by month')
-if filter_by_month:
-    selected_month = st.selectbox('Select month', list(month_names.values()))
-    data = data[data['Month'] == list(month_names.keys())[list(month_names.values()).index(selected_month)]]    
-    st.write(f"Filtered data for {selected_month}")
-    st.write(data)
-    st.write(f"Total sales for {selected_month}: {data['Sales'].sum()}")
-    st.write(f"Average sales for {selected_month}: {data['Sales'].mean()}")
-    st.write(f"Maximum sales for {selected_month}: {data['Sales'].max()}")
-    st.write(f"Minimum sales for {selected_month}: {data['Sales'].min()}")
-    st.write(f"Number of sales records for {selected_month}: {data.shape[0]}")
     
 # show summary statistics for numerical columns except the month column
 st.subheader('Summary statistics')
@@ -66,6 +53,19 @@ chart = alt.Chart(monthly_sales.rename_axis('Month').reset_index()).mark_bar().e
 )
 st.altair_chart(chart)
 
+# add check box to allow filtering by month
+filter_by_month = st.checkbox('Filter by month')
+if filter_by_month:
+    selected_month = st.selectbox('Select month', list(month_names.values()))
+    data = data[data['Month'] == list(month_names.keys())[list(month_names.values()).index(selected_month)]]    
+    st.write(f"Filtered data for {selected_month}")
+    st.write(data)
+    st.write(f"Total sales for {selected_month}: {data['Sales'].sum()}")
+    st.write(f"Average sales for {selected_month}: {data['Sales'].mean()}")
+    st.write(f"Maximum sales for {selected_month}: {data['Sales'].max()}")
+    st.write(f"Minimum sales for {selected_month}: {data['Sales'].min()}")
+    st.write(f"Number of sales records for {selected_month}: {data.shape[0]}")
+    
 st.write("Next, we analyze the factors affecting lemonade sales, such as temperature and rainfall.")
 
 # add paragraph explaining regression analysis for temperature and rainfall vs sales
