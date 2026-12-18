@@ -23,9 +23,25 @@ for column in data.select_dtypes(include='object').columns:
 # create a new column month after column Date
 data.insert(data.columns.get_loc('Date') + 1, 'Month', pd.to_datetime(data['Date']).dt.month)
 
+# dictionary to map month numbers to month names
+month_names = {1: 'January', 2: 'February', 3: 'March', 4: 'April', 5: 'May', 6: 'June', 7: 'July', 8: 'August', 9: 'September', 10: 'October', 11: 'November', 12: 'December'}
+
 st.subheader('Raw data')
 st.write(data)
 
+# add check box to allow filtering by month
+filter_by_month = st.checkbox('Filter by month')
+if filter_by_month:
+    selected_month = st.selectbox('Select month', list(month_names.values()))
+    data = data[data['Month'] == list(month_names.keys())[list(month_names.values()).index(selected_month)]]    
+    st.write(f"Filtered data for {selected_month}")
+    st.write(data)
+    st.write(f"Total sales for {selected_month}: {data['Sales'].sum()}")
+    st.write(f"Average sales for {selected_month}: {data['Sales'].mean()}")
+    st.write(f"Maximum sales for {selected_month}: {data['Sales'].max()}")
+    st.write(f"Minimum sales for {selected_month}: {data['Sales'].min()}")
+    st.write(f"Number of sales records for {selected_month}: {data.shape[0]}")
+    
 # show summary statistics for numerical columns except the month column
 st.subheader('Summary statistics')
 st.write(data.drop(columns=['Month']).describe())
@@ -39,7 +55,6 @@ st.write("The bar chart below shows the total sales for each month. This helps t
 
 # plot total sales for each month, display as bar chart
 st.subheader('Total sales for each month')
-month_names = {1: 'January', 2: 'February', 3: 'March', 4: 'April', 5: 'May', 6: 'June', 7: 'July', 8: 'August', 9: 'September', 10: 'October', 11: 'November', 12: 'December'}
 monthly_sales = data.groupby('Month')['Sales'].sum()
 # replace month numbers with month names for better readability in the chart, 
 # keep the order of months correct in the chart in chronological order
